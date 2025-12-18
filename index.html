@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominik Tabernig — Digital Earth ePortfolio</title>
+  <meta name="description" content="Academic ePortfolio of Dominik Tabernig (Copernicus Master in Digital Earth) — Earth Observation, Remote Sensing, Digital Earth." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {{
+      theme: {{
+        extend: {{
+          colors: {{
+            ink: '#0b0f19',
+            panel: 'rgba(255,255,255,0.04)',
+            panel2: 'rgba(255,255,255,0.06)',
+            line: 'rgba(255,255,255,0.08)',
+            text: 'rgba(255,255,255,0.90)',
+            muted: 'rgba(255,255,255,0.70)',
+            dim: 'rgba(255,255,255,0.55)',
+            accent: '#4aa3ff',
+            accent2: '#2f78d6'
+          }},
+          boxShadow: {{
+            soft: '0 12px 32px rgba(0,0,0,0.35)'
+          }}
+        }}
+      }}
+    }}
+  </script>
+  <style>
+    html {{ scroll-behavior: smooth; }}
+    .noise {{
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+      opacity: 0.35;
+      pointer-events: none;
+    }}
+    .hero-grad {{
+      background: radial-gradient(900px circle at 15% 10%, rgba(74,163,255,0.14), transparent 60%),
+                  radial-gradient(800px circle at 85% 30%, rgba(47,120,214,0.10), transparent 55%);
+    }}
+  </style>
+</head>
+
+<body class="bg-ink text-text antialiased selection:bg-accent/25 selection:text-text">
+  <!-- Background -->
+  <div class="fixed inset-0 hero-grad"></div>
+  <div class="fixed inset-0 noise"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 backdrop-blur border-b border-line bg-ink/70">
+    <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="font-semibold tracking-tight">
+        <span class="text-text">Dominik</span> <span class="text-dim">Tabernig</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
+        <a class="hover:text-text" href="#about">About</a>
+        <a class="hover:text-text" href="#projects">Projects</a>
+        <a class="hover:text-text" href="#learning">Learning</a>
+        <a class="hover:text-text" href="#cv">CV</a>
+        <a class="hover:text-text" href="#contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="assets/Dominik-Tabernig-CV.pdf" target="_blank"
+           class="inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-sm text-text hover:bg-panel2">
+          <span>Download CV</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="menuBtn" class="md:hidden inline-flex items-center justify-center rounded-xl border border-line bg-panel px-3 py-2 text-sm text-text hover:bg-panel2">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-line bg-ink/80">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-2 text-sm text-muted">
+        <a class="hover:text-text py-1" href="#about">About</a>
+        <a class="hover:text-text py-1" href="#projects">Projects</a>
+        <a class="hover:text-text py-1" href="#learning">Learning</a>
+        <a class="hover:text-text py-1" href="#cv">CV</a>
+        <a class="hover:text-text py-1" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="relative">
+    <!-- Hero -->
+    <section class="mx-auto max-w-6xl px-4 pt-14 pb-10 md:pt-20 md:pb-14">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7">
+          <p class="text-sm text-muted tracking-wide">Copernicus Master in Digital Earth</p>
+          <h1 class="mt-3 text-4xl md:text-5xl font-semibold tracking-tight">
+            Academic ePortfolio
+          </h1>
+          <p class="mt-4 text-muted leading-relaxed">
+            <span class="text-text">Earth Observation</span> • Remote Sensing • Digital Earth
+          </p>
+          <p class="mt-4 text-muted leading-relaxed max-w-prose">
+            Welcome to my ePortfolio. This site provides an overview of my academic work and professional development during my studies in the Copernicus Master in Digital Earth (CDE).
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#about" class="rounded-xl bg-accent/20 text-text border border-accent/30 px-4 py-2 text-sm hover:bg-accent/25">Learn more</a>
+            <a href="#projects" class="rounded-xl bg-panel text-text border border-line px-4 py-2 text-sm hover:bg-panel2">View projects</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="rounded-3xl border border-line bg-panel p-5 shadow-soft">
+            <div class="flex items-center gap-4">
+              <img src="assets/dominik-tabernig-profile.jpg" alt="Portrait of Dominik Tabernig"
+                   class="h-24 w-24 rounded-2xl object-cover border border-line" />
+              <div>
+                <div class="text-lg font-semibold tracking-tight">Dominik Tabernig</div>
+                <div class="text-sm text-muted">Salzburg, Austria</div>
+                <div class="mt-2 inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full px-3 py-1">
+                  <span class="h-2 w-2 rounded-full bg-accent"></span>
+                  Optical sensors • Cal/Val • Physically meaningful EO
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+              <div class="rounded-2xl border border-line bg-panel2 p-4">
+                <div class="text-xs text-dim">Programme</div>
+                <div class="mt-1 text-text">CDE (Erasmus Mundus)</div>
+              </div>
+              <div class="rounded-2xl border border-line bg-panel2 p-4">
+                <div class="text-xs text-dim">Focus</div>
+                <div class="mt-1 text-text">Remote Sensing</div>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-muted leading-relaxed">
+              Interested in transforming raw instrument signals into scientifically reliable products, with a focus on optical sensors, calibration & validation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">About</h2>
+          <p class="mt-2 text-muted leading-relaxed max-w-prose">
+            Personal details and academic background.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-5 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Personal Information</h3>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex items-start justify-between gap-4">
+              <dt class="text-dim">Name</dt><dd class="text-text">Dominik Tabernig</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt class="text-dim">Born</dt><dd class="text-text">18 Aug 1999 • Salzburg, Austria</dd>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <dt class="text-dim">Programme</dt><dd class="text-text">Copernicus Master in Digital Earth (CDE)</dd>
+            </div>
+          </dl>
+          <div class="mt-6 flex gap-3">
+            <a href="#cv" class="text-sm text-accent hover:underline">Go to CV →</a>
+            <a href="#contact" class="text-sm text-accent hover:underline">Contact →</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Academic Background</h3>
+          <p class="mt-3 text-muted leading-relaxed">
+            I hold a Bachelor of Science in Geography from the University of Salzburg. During my studies, I developed a strong interest in Earth observation, geoinformatics, and the physical principles behind satellite-based measurements.
+          </p>
+          <p class="mt-3 text-muted leading-relaxed">
+            My bachelor's thesis focused on snow cover and snow height mapping in the High Tauern / Großglockner region of the Austrian Alps. I derived snow extent from Sentinel-2 surface reflectance using the Normalized Difference Snow Index (NDSI) and combined this with ICESat-2 LiDAR elevation tracks to estimate snow depth. This work gave me hands-on experience in linking optical remote sensing with laser altimetry and highlighted the importance of physically realistic reference scenes and sensor behaviour.
+          </p>
+        </div>
+
+        <div class="md:col-span-6 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Professional Experience</h3>
+          <p class="mt-3 text-muted leading-relaxed">
+            Before starting my master's studies, I completed vocational training as a Tourism Management Assistant and gained professional experience in gastronomy. Since 2022, I have been working in the kitchen at Stiegl Brauwelt in Salzburg.
+          </p>
+          <p class="mt-3 text-muted leading-relaxed">
+            These roles strengthened my ability to work in structured, time-critical environments and in multicultural teams, where communication, reliability, and coordination are essential.
+          </p>
+        </div>
+
+        <div class="md:col-span-6 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Motivation & Goals</h3>
+          <p class="mt-3 text-muted leading-relaxed">
+            Earth observation is where my curiosity feels most at home. I am particularly interested in optical satellite sensors, calibration and validation, and the transformation of raw instrument signals into scientifically reliable products.
+          </p>
+          <p class="mt-3 text-muted leading-relaxed">
+            Through the CDE programme, I aim to deepen my technical skills in remote sensing and Digital Earth concepts and to prepare for a future career contributing to operational Earth-observation missions, ideally in an international research or space-agency context.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coursework -->
+    <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Coursework & Expertise</h2>
+      <p class="mt-2 text-muted leading-relaxed max-w-prose">
+        Key domains developed through the Copernicus Master in Digital Earth.
+      </p>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- card -->
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Advanced Remote Sensing</div>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Automated image analysis, radiometric correction, segmentation, SVM/Random Forest, CNN concepts, and quality assessment.</p>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Software Engineering</div>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Object-oriented programming, Python, Java, geo-software frameworks including GeoServer, GeoTools, and OpenLayers.</p>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Geospatial Data Models</div>
+          <p class="mt-2 text-sm text-muted leading-relaxed">UML-based modeling, General Feature Model, XML fundamentals, and GML implementation.</p>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Big Earth Data</div>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Data cube concepts, AI/ML for continental and global-scale remote sensing analysis.</p>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Object-Based Analysis</div>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Image segmentation, knowledge representation, class modeling, and object-based classification techniques.</p>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Digital Earth Concepts</div>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Copernicus services, geoinformatics foundations, spatial thinking, and geospatial data workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="flex items-end justify-between gap-6 flex-wrap">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Project Gallery</h2>
+          <p class="mt-2 text-muted leading-relaxed max-w-prose">
+            Selected Earth Observation projects, presented with data and method summaries.
+          </p>
+        </div>
+        <a href="#contact" class="text-sm text-accent hover:underline">Interested in collaboration? →</a>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <!-- Project 1 -->
+        <article class="rounded-3xl border border-line bg-panel overflow-hidden shadow-soft">
+          <div class="relative h-44">
+            <div class="absolute inset-0 bg-gradient-to-br from-accent/25 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 opacity-40"
+                 style="background-image: radial-gradient(rgba(74,163,255,0.20) 1px, transparent 1px); background-size: 18px 18px;"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <div class="text-xs text-dim">Bachelor’s Thesis</div>
+              <h3 class="mt-1 text-lg font-semibold tracking-tight">Snow Cover and Snow Height Mapping</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-muted leading-relaxed">
+              Integrated Sentinel-2 surface reflectance with ICESat-2 laser altimetry to derive snow extent (NDSI) and estimate snow depth via spatial matching and elevation differencing in the High Tauern / Großglockner region.
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-xs rounded-full border border-line bg-panel2 px-3 py-1 text-muted">Data: Sentinel-2, ICESat-2</span>
+              <span class="text-xs rounded-full border border-line bg-panel2 px-3 py-1 text-muted">Methods: NDSI, spatial matching</span>
+              <span class="text-xs rounded-full border border-line bg-panel2 px-3 py-1 text-muted">Output: snow extent & depth</span>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between">
+              <a href="#contact" class="text-sm text-accent hover:underline">Read more</a>
+              <span class="text-xs text-dim font-mono">EO • Data fusion</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="rounded-3xl border border-line bg-panel overflow-hidden shadow-soft">
+          <div class="relative h-44">
+            <div class="absolute inset-0 bg-gradient-to-br from-accent2/22 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 opacity-40"
+                 style="background-image: radial-gradient(rgba(47,120,214,0.22) 1px, transparent 1px); background-size: 18px 18px;"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <div class="text-xs text-dim">Image Analysis Assignments</div>
+              <h3 class="mt-1 text-lg font-semibold tracking-tight">Advanced Remote Sensing Analysis</h3>
+            </div>
+          </div>
+          <div class="p-6">
+            <p class="text-sm text-muted leading-relaxed">
+              Hands-on workflows on Copernicus EO and VHR imagery with radiometric correction, segmentation, and classical ML (SVM / Random Forest), plus CNN concepts and quality assessment across optical, radar, and LiDAR examples.
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-xs rounded-full border border-line bg-panel2 px-3 py-1 text-muted">Data: Copernicus EO, VHR</span>
+              <span class="text-xs rounded-full border border-line bg-panel2 px-3 py-1 text-muted">Methods: SVM/RF, segmentation</span>
+              <span class="text-xs rounded-full border border-line bg-panel2 px-3 py-1 text-muted">Focus: QA & interpretation</span>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between">
+              <a href="#contact" class="text-sm text-accent hover:underline">Read more</a>
+              <span class="text-xs text-dim font-mono">RS • QA</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Learning -->
+    <section id="learning" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Learning Journey</h2>
+      <p class="mt-2 text-muted leading-relaxed max-w-prose">
+        Connecting Digital Earth theory with real-world applications through interdisciplinary coursework.
+      </p>
+
+      <div class="mt-8 grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 rounded-3xl border border-line bg-panel p-6">
+          <p class="text-muted leading-relaxed">
+            During the first semester of the CDE programme, I learned how theoretical concepts in Digital Earth are directly connected to real-world applications. The interdisciplinary structure helped me understand problems from technical, environmental, and societal perspectives.
+          </p>
+        </div>
+        <div class="md:col-span-5 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Key Learning Outcomes</h3>
+          <ul class="mt-4 space-y-3 text-sm text-muted">
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-accent"></span>Digital Earth concepts and Copernicus services</li>
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-accent"></span>Foundations of geoinformatics and spatial thinking</li>
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-accent"></span>Practical geospatial data workflows</li>
+            <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-accent"></span>Academic writing and presentation skills</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <div class="flex items-end justify-between gap-6 flex-wrap">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Curriculum Vitae</h2>
+          <p class="mt-2 text-muted leading-relaxed max-w-prose">
+            A concise on-page summary with a downloadable PDF version.
+          </p>
+        </div>
+        <a href="assets/Dominik-Tabernig-CV.pdf" target="_blank"
+           class="rounded-xl bg-accent/20 text-text border border-accent/30 px-4 py-2 text-sm hover:bg-accent/25">
+          Download CV (PDF) ↗
+        </a>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Education</h3>
+          <div class="mt-4 space-y-4 text-sm">
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <div class="text-text">BSc Geography — Paris Lodron University of Salzburg</div>
+                <div class="text-muted">Earth sciences</div>
+              </div>
+              <div class="text-dim font-mono whitespace-nowrap">2020–2025</div>
+            </div>
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <div class="text-text">MSc Copernicus Master in Digital Earth (Erasmus Mundus)</div>
+                <div class="text-muted">University of Salzburg & Université Bretagne Sud (UBS), France</div>
+              </div>
+              <div class="text-dim font-mono whitespace-nowrap">2025–Present</div>
+            </div>
+          </div>
+
+          <hr class="my-6 border-line" />
+
+          <h3 class="font-semibold tracking-tight">Work Experience</h3>
+          <div class="mt-4 space-y-4 text-sm">
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <div class="text-text">Chef de Partie — Stiegl Brauwelt, Salzburg</div>
+                <div class="text-muted">Kitchen production, coordination in high-volume service</div>
+              </div>
+              <div class="text-dim font-mono whitespace-nowrap">2022–Current</div>
+            </div>
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <div class="text-text">Emergency Medical Technician — Austrian Armed Forces</div>
+                <div class="text-muted">Medical operational support in time-critical scenarios</div>
+              </div>
+              <div class="text-dim font-mono whitespace-nowrap">2019–2020</div>
+            </div>
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <div class="text-text">Restaurant & Guest Service Internships — Salzburg</div>
+                <div class="text-muted">Mandatory internships in restaurants and hotels</div>
+              </div>
+              <div class="text-dim font-mono whitespace-nowrap">2015–2018</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Skills & Languages</h3>
+          <div class="mt-4 space-y-5 text-sm">
+            <div>
+              <div class="text-dim font-mono text-xs">Languages</div>
+              <ul class="mt-2 space-y-2 text-muted">
+                <li class="flex justify-between"><span>German</span><span class="text-dim">Native</span></li>
+                <li class="flex justify-between"><span>English</span><span class="text-dim">C2</span></li>
+                <li class="flex justify-between"><span>Italian</span><span class="text-dim">A1</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-dim font-mono text-xs">Technical</div>
+              <ul class="mt-2 space-y-2 text-muted">
+                <li>Python • MATLAB</li>
+                <li>Earth Observation data • remote sensing techniques</li>
+                <li>GIS • spatial analysis • data visualization</li>
+                <li>EO data processing and validation</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-line bg-panel2 p-4">
+              <div class="text-dim font-mono text-xs">Contact (from CV)</div>
+              <div class="mt-2 text-muted">
+                Email: <a class="text-accent hover:underline" href="mailto:do.tab@gmx.at">do.tab@gmx.at</a><br/>
+                Phone: <span class="text-muted">(+43) 06502910144</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-6 text-xs text-dim leading-relaxed">
+            This on-page summary is based on the provided CV PDF.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Arsenal -->
+    <section class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Technical Arsenal</h2>
+      <p class="mt-2 text-muted leading-relaxed max-w-prose">
+        Tools and capabilities mapped to Earth Observation and Digital Earth workflows.
+      </p>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Programming & Scientific Computing</div>
+          <ul class="mt-3 text-sm text-muted space-y-2">
+            <li>Python for analysis pipelines and automation</li>
+            <li>MATLAB for prototyping and signal processing</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Earth Observation & Remote Sensing</div>
+          <ul class="mt-3 text-sm text-muted space-y-2">
+            <li>Sentinel data (optical) and physically meaningful indices (e.g., NDSI)</li>
+            <li>LiDAR and radar concepts and application contexts</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Geospatial Analysis & GIS</div>
+          <ul class="mt-3 text-sm text-muted space-y-2">
+            <li>Spatial analysis and GIS-based visualization</li>
+            <li>Geospatial workflows and data models</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Data Processing & Validation</div>
+          <ul class="mt-3 text-sm text-muted space-y-2">
+            <li>Radiometric correction and QA concepts</li>
+            <li>EO data processing and validation mindset</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Machine Learning for EO</div>
+          <ul class="mt-3 text-sm text-muted space-y-2">
+            <li>SVM / Random Forest workflows</li>
+            <li>CNN concepts and evaluation considerations</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border border-line bg-panel p-6">
+          <div class="text-sm font-semibold">Platforms</div>
+          <ul class="mt-3 text-sm text-muted space-y-2">
+            <li>Google Earth Engine (GEE) — add if/when available</li>
+            <li>GeoServer / GeoTools / OpenLayers foundations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Contact</h2>
+      <p class="mt-2 text-muted leading-relaxed max-w-prose">
+        For academic inquiries, collaboration, or programme-related contact.
+      </p>
+
+      <div class="mt-8 grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-5 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Details</h3>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex items-start justify-between gap-4"><dt class="text-dim">Location</dt><dd class="text-text">Salzburg, Austria</dd></div>
+            <div class="flex items-start justify-between gap-4"><dt class="text-dim">Programme</dt><dd class="text-text">Copernicus Master in Digital Earth</dd></div>
+            <div class="flex items-start justify-between gap-4"><dt class="text-dim">Email</dt><dd><a class="text-accent hover:underline" href="mailto:do.tab@gmx.at">do.tab@gmx.at</a></dd></div>
+          </dl>
+
+          <div class="mt-6 rounded-2xl border border-line bg-panel2 p-4">
+            <div class="text-dim font-mono text-xs">Academic profiles</div>
+            <div class="mt-2 text-sm text-muted">
+              LinkedIn: <span class="text-dim">(add your link)</span><br/>
+              ORCID: <span class="text-dim">(add your link)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 rounded-3xl border border-line bg-panel p-6">
+          <h3 class="font-semibold tracking-tight">Message</h3>
+          <form class="mt-4 grid gap-4" onsubmit="event.preventDefault(); alert('Form demo: connect this to your email service (e.g., Formspree)');">
+            <div class="grid md:grid-cols-2 gap-4">
+              <label class="grid gap-2 text-sm text-muted">
+                <span>Name</span>
+                <input class="rounded-xl border border-line bg-ink/40 px-3 py-2 text-text placeholder:text-dim focus:outline-none focus:ring-2 focus:ring-accent/40"
+                       placeholder="Your name" required />
+              </label>
+              <label class="grid gap-2 text-sm text-muted">
+                <span>Email</span>
+                <input type="email" class="rounded-xl border border-line bg-ink/40 px-3 py-2 text-text placeholder:text-dim focus:outline-none focus:ring-2 focus:ring-accent/40"
+                       placeholder="you@example.com" required />
+              </label>
+            </div>
+            <label class="grid gap-2 text-sm text-muted">
+              <span>Message</span>
+              <textarea rows="5" class="rounded-xl border border-line bg-ink/40 px-3 py-2 text-text placeholder:text-dim focus:outline-none focus:ring-2 focus:ring-accent/40"
+                        placeholder="Write your message..." required></textarea>
+            </label>
+            <div class="flex items-center justify-between flex-wrap gap-3">
+              <p class="text-xs text-dim">Tip: Replace the demo handler with Formspree / Netlify Forms / your backend.</p>
+              <button class="rounded-xl bg-accent/20 text-text border border-accent/30 px-4 py-2 text-sm hover:bg-accent/25" type="submit">
+                Send message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-line bg-ink/60">
+      <div class="mx-auto max-w-6xl px-4 py-10">
+        <div class="grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-5">
+            <div class="text-sm font-semibold">Digital Earth ePortfolio</div>
+            <p class="mt-2 text-sm text-muted leading-relaxed">
+              Developed as part of the Copernicus Master in Digital Earth (CDE), co-funded by the European Union under the Erasmus Mundus Joint Master (EMJM) programme.
+            </p>
+          </div>
+          <div class="md:col-span-4">
+            <div class="text-sm font-semibold">Partner Universities</div>
+            <ul class="mt-2 text-sm text-muted space-y-1">
+              <li>University of Salzburg (PLUS)</li>
+              <li>Palacký University Olomouc</li>
+              <li>Université Bretagne Sud</li>
+            </ul>
+          </div>
+          <div class="md:col-span-3">
+            <div class="text-sm font-semibold">Quick Links</div>
+            <ul class="mt-2 text-sm text-muted space-y-1">
+              <li><a class="hover:text-text" href="#home">Home</a></li>
+              <li><a class="hover:text-text" href="#projects">Projects</a></li>
+              <li><a class="hover:text-text" href="#cv">CV</a></li>
+              <li><a class="hover:text-text" href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 text-xs text-dim">
+          © <span id="year"></span> Dominik Tabernig
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const btn = document.getElementById('menuBtn');
+    const nav = document.getElementById('mobileNav');
+    btn?.addEventListener('click', () => nav.classList.toggle('hidden'));
+  </script>
+</body>
+</html>
